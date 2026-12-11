@@ -1,0 +1,9 @@
+.env
+.git
+data/
+logs/
+tests/
+__pycache__/
+.venv/
+venv/
+probe_report.json

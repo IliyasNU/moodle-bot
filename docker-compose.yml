@@ -1,0 +1,14 @@
+services:
+  moodle-bot:
+    build: .
+    container_name: moodle-bot
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"

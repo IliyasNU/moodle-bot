@@ -1,0 +1,26 @@
+# /etc/systemd/system/moodle-bot.service
+# Установка — см. раздел «systemd» в README.md
+[Unit]
+Description=Moodle → Telegram notification bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=moodlebot
+Group=moodlebot
+WorkingDirectory=/opt/moodle-bot
+EnvironmentFile=/opt/moodle-bot/.env
+ExecStart=/opt/moodle-bot/.venv/bin/python /opt/moodle-bot/main.py
+Restart=always
+RestartSec=10
+
+# немного изоляции
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/moodle-bot/data /opt/moodle-bot/logs
+
+[Install]
+WantedBy=multi-user.target
